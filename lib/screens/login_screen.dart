@@ -21,7 +21,7 @@ class _LoginScreenState extends State<LoginScreen> {
     );
 
     if (success) {
-      if (!mounted) return; // Menghindari error context jika widget sudah di-dispose
+      if (!mounted) return;
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
@@ -51,7 +51,6 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // ================= LOGO & TEXT =================
                   Center(
                     child: Column(
                       children: [
@@ -70,7 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ],
                           ),
                           child: const Icon(
-                            Icons.inventory_2_rounded, // Icon diubah ke Product
+                            Icons.inventory_2_rounded, 
                             color: Colors.white,
                             size: 50,
                           ),
@@ -99,7 +98,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   const SizedBox(height: 48),
 
-                  // ================= INPUT FIELDS =================
                   const Text(
                     'Username',
                     style: TextStyle(
@@ -151,7 +149,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                   const SizedBox(height: 40),
 
-                  // ================= BUTTON =================
                   SizedBox(
                     width: double.infinity,
                     height: 55,

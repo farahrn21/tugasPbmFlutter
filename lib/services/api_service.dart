@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-// --- MODEL DATA ---
 class ProductModel {
   final int? id;
   final String name;
@@ -31,17 +30,14 @@ class ProductModel {
   }
 }
 
-// --- API SERVICE ---
 class ApiService {
   final String baseUrl = 'https://task.itprojects.web.id/api';
 
-  // Ambil token dari memori HP
   Future<String?> getToken() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString('token');
   }
 
-  // FUNGSI LOGIN (Pastikan field 'username' dan 'password' benar)
   Future<bool> login(String nim, String password) async {
     try {
       final response = await http.post(
@@ -51,7 +47,7 @@ class ApiService {
           'Accept': 'application/json',
         },
         body: jsonEncode({
-          'username': nim.trim(), // API biasanya pakai field 'username' untuk NIM
+          'username': nim.trim(), 
           'password': password.trim(),
         }),
       );
@@ -61,7 +57,6 @@ class ApiService {
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        // Sesuaikan dengan struktur JSON API kamu
         if (data['success'] == true || data['data'] != null) {
           final prefs = await SharedPreferences.getInstance();
           await prefs.setString('token', data['data']['token']);
@@ -75,7 +70,6 @@ class ApiService {
     }
   }
 
-  // FUNGSI SUBMIT TUGAS (Dipakai di Tombol Header)
   Future<bool> submitAssignment({
     required String name,
     required int price,
@@ -104,7 +98,6 @@ class ApiService {
     }
   }
 
-  // FUNGSI TAMBAH PRODUK BIASA (Dipakai di AddProductScreen / Tombol +)
   Future<bool> addProduct(ProductModel product) async {
     final token = await getToken();
     try {

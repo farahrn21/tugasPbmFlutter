@@ -14,7 +14,6 @@ class ProductScreen extends StatefulWidget {
 class _ProductScreenState extends State<ProductScreen> {
   final apiService = ApiService();
   
-  // Controller untuk Form Submit Tugas
   final submitNameController = TextEditingController();
   final submitPriceController = TextEditingController();
   final githubController = TextEditingController();
@@ -35,7 +34,7 @@ class _ProductScreenState extends State<ProductScreen> {
     for (int i = priceStr.length - 1; i >= 0; i--) {
       result = priceStr[i] + result;
       count++;
-      if (count % 3 == 0 && i != 0) result = "." + result;
+      if (count % 3 == 0 && i != 0) result = ".$result";
     }
     return result;
   }
@@ -72,10 +71,7 @@ class _ProductScreenState extends State<ProductScreen> {
     getProducts();
   }
 
-  // MODAL UNTUK INPUT NAMA, HARGA, GITHUB (SUBMIT TUGAS)
- // LOGIKA SUBMIT TUGAS: Input Produk Baru + Link GitHub
   void showSubmitDialog() {
-    // Controller tambahan untuk deskripsi
     final nameSubmitCtrl = TextEditingController();
     final priceSubmitCtrl = TextEditingController();
     final descSubmitCtrl = TextEditingController();
@@ -83,7 +79,7 @@ class _ProductScreenState extends State<ProductScreen> {
 
     showDialog(
       context: context,
-      barrierDismissible: false, // User tidak bisa asal klik luar untuk tutup
+      barrierDismissible: false, 
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Row(
@@ -142,13 +138,11 @@ class _ProductScreenState extends State<ProductScreen> {
                 );
                 return;
               }
-              
-              // Proses submit ke API
+
               bool success = await apiService.submitAssignment(
                 name: nameSubmitCtrl.text,
                 price: int.parse(priceSubmitCtrl.text),
                 githubUrl: githubSubmitCtrl.text.trim(),
-                // description: descSubmitCtrl.text, // Jika API kamu sudah support kirim deskripsi custom
               );
 
               if (!mounted) return;
@@ -169,7 +163,6 @@ class _ProductScreenState extends State<ProductScreen> {
     );
   }
 
-  // Helper Widget untuk TextField di dalam Popup
   Widget _buildPopupField(TextEditingController ctrl, String hint, IconData icon, {bool isNumber = false, int maxLines = 1}) {
     return TextField(
       controller: ctrl,

@@ -17,7 +17,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
   final apiService = ApiService();
 
   void saveProduct() async {
-    // Validasi sederhana
     if (nameController.text.isEmpty || priceController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Nama dan Harga produk harus diisi')),
@@ -25,14 +24,12 @@ class _AddProductScreenState extends State<AddProductScreen> {
       return;
     }
 
-    // [PENTING] Bungkus data ke dalam ProductModel sesuai kriteria revisi
     final newProduct = ProductModel(
       name: nameController.text,
-      price: int.parse(priceController.text), // Pastikan harga jadi angka/int
+      price: int.parse(priceController.text), 
       description: descriptionController.text,
     );
 
-    // Panggil apiService dengan mengirim object Model
     bool success = await apiService.addProduct(newProduct);
 
     if (success) {
@@ -78,7 +75,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
             children: [
               const SizedBox(height: 10),
               
-              // Ikon Header
               Container(
                 width: 120,
                 height: 120,
@@ -107,7 +103,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
 
               const SizedBox(height: 35),
 
-              // Input Nama Produk
               TextField(
                 controller: nameController,
                 decoration: InputDecoration(
@@ -125,7 +120,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
 
               const SizedBox(height: 22),
 
-              // Input Harga
               TextField(
                 controller: priceController,
                 keyboardType: TextInputType.number,
@@ -144,7 +138,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
 
               const SizedBox(height: 22),
 
-              // Input Deskripsi
               TextField(
                 controller: descriptionController,
                 maxLines: 4,
@@ -167,7 +160,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
 
               const SizedBox(height: 35),
 
-              // Tombol Simpan
               SizedBox(
                 width: double.infinity,
                 height: 58,
